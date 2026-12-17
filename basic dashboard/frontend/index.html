@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Rockfall Monitoring</title>
+   <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <h1>PitSense</h1>
+      <span class="status">● System Online</span>
+      <span class="last-update">Last Update: Sun, Sep 14, 2025, 01:26:35 AM</span>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="layout">
+      <!-- Left: Map + Risk Levels -->
+      <div class="map-section">
+        <h2>Mine Layout - Real-time Risk Map</h2>
+        <div class="map-placeholder" id="map">Interactive Mine Map</div>
+        
+        <div class="legend">
+          <h3>Risk Level Monitoring</h3>
+          <div class="risk-levels">
+            <div class="risk-level-item">
+              <div class="risk-level-label">
+                <span>Zone A Safety</span>
+                <span class="risk-level-value">15%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar safe" style="width: 15%"></div>
+              </div>
+            </div>
+            
+            <div class="risk-level-item">
+              <div class="risk-level-label">
+                <span>Zone B Safety</span>
+                <span class="risk-level-value">45%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar moderate" style="width: 45%"></div>
+              </div>
+            </div>
+            
+            <div class="risk-level-item">
+              <div class="risk-level-label">
+                <span>Zone C Safety</span>
+                <span class="risk-level-value">78%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar high" style="width: 78%"></div>
+              </div>
+            </div>
+            
+            <div class="risk-level-item">
+              <div class="risk-level-label">
+                <span>Zone D Safety</span>
+                <span class="risk-level-value">32%</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar moderate" style="width: 32%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Risk Score + Alerts -->
+      <div class="right-panel">
+        <div class="score-box">
+          <h3>Rockfall Risk Score</h3>
+          <div class="speedometer">
+            <svg viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="speedometerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="50%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#ef4444" />
+                </linearGradient>
+              </defs>
+              <!-- Background arc -->
+              <path class="speedometer-bg" d="M 25 75 A 65 65 0 0 1 155 75" />
+              <!-- Progress arc -->
+              <path class="speedometer-progress" d="M 25 75 A 65 65 0 0 1 155 75" 
+                    stroke-dasharray="204" stroke-dashoffset="68" />
+              <!-- Needle -->
+              <line class="speedometer-needle" x1="90" y1="75" x2="90" y2="20" 
+                    style="transform: rotate(33.4deg)" />
+              <!-- Center dot -->
+              <circle class="speedometer-center" cx="90" cy="75" r="5" />
+            </svg>
+          </div>
+          <div class="score-number">67</div>
+          <p id="risk-score-comment">Increasing Risk</p>
+        </div>
+
+        <div class="alerts">
+          <h3>Alert Status</h3>
+          <div class="alert safe" id="zoneA-1">Zone A-1: All parameters normal</div>
+          <div class="alert safe" id="zoneB-1">Zone B-1: All parameters normal</div>
+          <div class="alert warning" id="zoneC-1">Zone C-1: Minor vibrations detected</div>
+          <div class="alert safe" id="zoneD-1">Zone D-1: All parameters normal</div>
+          <div class="alert safe" id="zoneE-1">Zone E-1: All parameters normal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Section: Actions + Weather -->
+    <div class="bottom-section">
+      <!-- Suggested Actions -->
+      <div class="actions">
+        <h3>Suggested Actions</h3>
+        <ul>
+          <li class="high">Evacuate Zone C-7 immediately</li>
+          <li class="medium">Increase monitoring frequency in Zone D-1</li>
+          <li class="low">Review weather impact on Zone B-3</li>
+          <li class="low">Schedule maintenance for sensor array A-2</li>
+          <li class="medium">Inspect support structures in Zone C-1</li>
+        </ul>
+        
+        <div class="emergency">
+          <button class="danger">Acknowledge Alert</button>
+          <button class="primary-blue">Generate Report</button>
+          <button class="secondary-teal">Send Notification</button>
+          <p class="contact">Emergency Contact: +91 9433421901</p>
+        </div>
+      </div>
+
+      <!-- Weather Card -->
+      <div class="weather-card">
+        <h3>Weather Conditions</h3>
+        <div class="weather-item">
+          <span class="weather-icon">🌧️</span>
+          <div class="weather-content">
+            <div class="weather-label">Rainfall Probability</div>
+            <div class="weather-value">73%</div>
+          </div>
+        </div>
+        
+        <div class="weather-item">
+          <span class="weather-icon">💨</span>
+          <div class="weather-content">
+            <div class="weather-label">Wind Speed</div>
+            <div class="weather-value">12 km/h</div>
+          </div>
+        </div>
+        
+        <div class="weather-item">
+          <span class="weather-icon">🌡️</span>
+          <div class="weather-content">
+            <div class="weather-label">Temperature</div>
+            <div class="weather-value">24°C</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Google Maps API Script -->
+    <script 
+        src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" 
+        defer
+    ></script>
+
+    <script src="app.js"></script>
+
+  </body>
+</html>

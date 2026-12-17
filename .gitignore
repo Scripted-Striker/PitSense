@@ -1,0 +1,107 @@
+
+# ==========================================
+# PYTHON CACHE
+# ==========================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.log
+*.cache
+
+# ==========================================
+# PYTHON VIRTUAL ENVIRONMENTS
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+slope_detection_model/slope_detection/
+
+# ==========================================
+# JUPYTER
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# NODE.JS DEPENDENCIES
+# ==========================================
+node_modules/
+**/node_modules/
+
+# ==========================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# Dashboard database credentials
+basic dashboard/backend/dbconfig.json
+
+# ==========================================
+# YOLO CRACK DETECTION
+# ==========================================
+
+# Dataset images and annotations
+crack_detection_yolov8/dataset/
+crack_detection_yolov8/crack.v2i.yolov8-obb/
+
+# Training and validation outputs
+crack_detection_yolov8/runs/
+crack_detection_yolov8/ourput_images/
+
+# Model weights
+*.pt
+*.pth
+*.weights
+
+# ==========================================
+# FORECASTING
+# ==========================================
+Forecasting/prophet_daily_model.pkl
+Forecasting/temp-plot.html
+
+# ==========================================
+# RISK SCORE
+# ==========================================
+Risk Score/Notebook & Model/lstm_rockfall_risk_model.h5
+Risk Score/Notebook & Model/scaler.pkl
+
+# ==========================================
+# SLOPE DETECTION
+# ==========================================
+
+# Large DEM datasets and their archives
+slope_detection_model/dataset_dem/
+
+# Generated or downloaded geospatial data
+*.tif
+*.tiff
+
+# ==========================================
+# OTHER GENERATED MODEL FILES
+# ==========================================
+*.h5
+*.keras
+*.onnx
+*.pkl
+
+# ==========================================
+# GENERATED OUTPUTS
+# ==========================================
+*.tmp
+*.bak
+*.swp
+
+# ==========================================
+# IDE AND EDITOR FILES
+# ==========================================
+.vscode/
+.idea/
+
+# ==========================================
+# WINDOWS AND MACOS
+# ==========================================
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,522 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0a0f1c 0%, #162447 50%, #1e3a8a 100%);
+  color: #f1f5f9;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(12px, 2.5vw, 14px);
+  border-bottom: 2px solid #475569;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(16px, 4vw, 18px);
+  color: #60a5fa;
+  font-weight: 700;
+}
+
+.status {
+  color: #10b981;
+  font-weight: 600;
+  opacity: 1; 
+  transition: opacity 1s ease-in-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.status.pulsing {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.last-update {
+  color: #cbd5e1;
+  font-size: clamp(10px, 2vw, 12px);
+  text-align: right;
+}
+
+.layout {
+  display: flex;
+  padding: clamp(10px, 3vw, 20px);
+  gap: clamp(10px, 3vw, 20px);
+  flex-wrap: wrap;
+}
+
+.map-section {
+  flex: 2;
+  min-width: 350px;
+  max-width: 65%;
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  padding: clamp(15px, 2.5vw, 20px);
+  border-radius: 12px;
+  min-height: 500px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  border: 1px solid #475569;
+}
+
+@media (max-width: 768px) {
+  .map-section {
+    flex: 1 1 100%;
+  }
+}
+
+.map-section h2 {
+    font-size: clamp(18px, 4vw, 20px); 
+    margin-bottom: 15px;
+    color: #f1f5f9;
+}
+
+.map-placeholder {
+  background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  height: clamp(200px, 60vw, 300px);
+  margin: 10px 0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #9ca3af;
+  font-size: clamp(12px, 2.5vw, 14px);
+  border: 2px solid #6b7280;
+}
+
+.legend {
+  margin-top: 15px;
+}
+
+.legend h3 {
+  font-size: clamp(16px, 3.5vw, 18px); 
+  margin-bottom: 15px;
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.risk-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.risk-level-item {
+  background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #6b7280;
+}
+
+.risk-level-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: clamp(12px, 2.5vw, 14px);
+  font-weight: 500;
+}
+
+.risk-level-value {
+  font-weight: bold;
+}
+
+.progress-bar-container {
+  background: #1f2937;
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.3s ease-in-out;
+}
+
+.progress-bar.safe {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.progress-bar.moderate {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.progress-bar.high {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.right-panel {
+  flex: 1;
+  min-width: 320px;
+  max-width: 35%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(15px, 3vw, 20px);
+}
+
+@media (max-width: 768px) {
+  .right-panel {
+    flex: 1 1 100%;
+    order: 1;
+  }
+}
+
+.score-box {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  padding: clamp(10px, 2.5vw, 15px);
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  border: 1px solid #475569;
+}
+
+.score-box h3 {
+  font-size: clamp(16px, 3.5vw, 18px); 
+  margin-bottom: 15px;
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.speedometer {
+  position: relative;
+  width: clamp(140px, 30vw, 180px);
+  height: clamp(80px, 18vw, 100px);
+  margin: 10px auto 5px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.speedometer svg {
+  width: 100%;
+  height: 100%;
+}
+
+.speedometer-bg {
+  fill: none;
+  stroke: #374151;
+  stroke-width: 10;
+}
+
+.speedometer-progress {
+  fill: none;
+  stroke: url(#speedometerGradient);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease-in-out;
+}
+
+.speedometer-needle {
+  stroke: #f97316;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: transform 0.5s ease-in-out;
+  transform-origin: 90px 75px;
+}
+
+.speedometer-center {
+  fill: #60a5fa;
+}
+
+.score-number {
+  margin-top: 5px;
+  font-size: clamp(20px, 5vw, 28px);
+  font-weight: bold;
+  color: #f1f5f9;
+}
+
+.alerts {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  padding: clamp(10px, 2.5vw, 15px);
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  border: 1px solid #475569;
+}
+
+.alerts h3 {
+  font-size: clamp(16px, 3.5vw, 18px); 
+  margin-bottom: 15px;
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.alert {
+  padding: clamp(6px, 1.5vw, 8px);
+  margin: 6px 0;
+  border-radius: 8px;
+  font-size: clamp(12px, 2.5vw, 14px);
+  line-height: 1.4;
+}
+
+.alert.critical {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.3));
+  border-left: 4px solid #ef4444;
+}
+.alert.warning {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.3));
+  border-left: 4px solid #f59e0b;
+}
+.alert.safe {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.3));
+  border-left: 4px solid #10b981;
+}
+
+.bottom-section {
+  display: flex;
+  gap: clamp(15px, 3vw, 25px);
+  margin: 0 clamp(10px, 3vw, 20px) clamp(10px, 3vw, 20px);
+  flex-wrap: wrap;
+}
+
+.actions {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  padding: clamp(15px, 2.5vw, 20px);
+  border-radius: 12px;
+  flex: 2;
+  min-width: 400px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  border: 1px solid #475569;
+}
+
+.weather-card {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  padding: clamp(15px, 2.5vw, 20px);
+  border-radius: 12px;
+  flex: 1;
+  min-width: 300px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  border: 1px solid #475569;
+}
+
+@media (max-width: 768px) {
+  .bottom-section {
+    flex-direction: column;
+  }
+  
+  .actions, .weather-card {
+    flex: 1 1 100%;
+  }
+}
+
+.actions h3, .weather-card h3 {
+  font-size: clamp(16px, 3.5vw, 18px); 
+  margin-bottom: 15px;
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.actions ul {
+  list-style: none;
+  padding: 0;
+}
+
+.actions li {
+  padding: clamp(6px, 1.5vw, 8px);
+  margin: 6px 0;
+  border-radius: 8px;
+  font-size: clamp(12px, 2.5vw, 14px);
+  line-height: 1.4;
+}
+
+.actions li.high {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.3));
+  border-left: 4px solid #ef4444;
+}
+.actions li.medium {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.3));
+  border-left: 4px solid #f59e0b;
+}
+.actions li.low {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.3));
+  border-left: 4px solid #3b82f6;
+}
+
+.weather-item {
+  padding: 0;
+  border-radius: 0;
+  text-align: left;
+  border: none;
+  
+  display: flex; 
+  align-items: center; 
+  gap: 15px;
+}
+
+.weather-card .weather-item:not(:last-child) {
+  border-bottom: 1px solid #475569;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.weather-icon {
+  font-size: clamp(28px, 6vw, 36px);
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; 
+  color: #60a5fa; 
+  align-self: flex-start; 
+}
+
+.weather-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  height: 100%;
+}
+
+.weather-label {
+  font-size: clamp(12px, 2.5vw, 14px); 
+  color: #cbd5e1;
+  margin-bottom: 2px;
+}
+
+.weather-value {
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.emergency {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .emergency {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+button {
+  padding: clamp(6px, 1.5vw, 8px) clamp(8px, 2vw, 12px);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+  color: #f1f5f9;
+  font-size: clamp(12px, 2.5vw, 14px);
+  transition: all 0.2s ease;
+  min-height: 40px;
+  font-weight: 500;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+  transform: translateY(-1px);
+}
+
+button.danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+button.danger:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+button.primary-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+button.primary-blue:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+button.secondary-teal {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+button.secondary-teal:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+
+.contact {
+  flex-basis: 100%;
+  margin-top: 10px;
+  color: #f87171;
+  text-align: center;
+  font-size: clamp(12px, 2.5vw, 14px);
+  font-weight: bold;
+}
+
+@media (min-width: 1200px) {
+  .layout {
+    max-width: none;
+  }
+  
+  .map-section {
+    flex: 2.5;
+  }
+  
+  .right-panel {
+    flex: 1;
+  }
+  
+  .actions {
+    flex: 2.5;
+  }
+  
+  .weather-card {
+    flex: 1.2;
+  }
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .right-panel {
+    flex-direction: row;
+    gap: 20px;
+    max-width: none;
+  }
+
+  .score-box,
+  .alerts {
+    flex: 1;
+  }
+  
+  .map-section {
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .right-panel {
+    flex-direction: column;
+  }
+
+  .score-box,
+  .alerts {
+    flex: none;
+  }
+}
+
+@media (max-width: 480px) {
+  button {
+    min-height: 44px;
+  }
+}
